@@ -1,0 +1,7 @@
+ApprovalID,contract_ContractID,ApprovedBy,Action,Remarks,ActionDate
+1,1002,skumar,Approved,Budget verified,2026-07-02T14:00:00Z
+2,1006,skumar,Rejected,Vendor pricing too high,2026-07-06T15:30:00Z
+3,1008,rsharma,Approved,Technical review completed,2026-07-08T17:15:00Z
+4,1010,ytanaka,Approved,Management approved,2026-07-10T12:00:00Z
+5,1012,skumar,Approved,Renewal approved,2026-07-12T16:20:00Z
+6,1014,rsharma,Rejected,Compliance issue identified,2026-07-14T13:45:00Z

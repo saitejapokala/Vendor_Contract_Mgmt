@@ -1,0 +1,82 @@
+{
+  "name": "Vendor_Contract_Mgmt",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "9.9.1",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.17.0",
+    "mbt": "^1.2.49",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "node ./node_modules/@sap/cds/bin/serve.js",
+    "watch-contracts": "cds watch --open com.personal.contracts/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy Vendor_Contract_Mgmt --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "postinstall": "node -e \"require('fs').rmSync('node_modules/@sap/cds-dk/node_modules/@sap/cds',{recursive:true,force:true})\""
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "skumar": {
+            "password": "welcome",
+            "roles": [
+              "ProcurementManager"
+            ],
+            "attr": {
+              "Country": "DE",
+              "ProcurementOrg": "P2000"
+            }
+          },
+          "rsharma": {
+            "password": "welcome",
+            "roles": [
+              "ProcurementManager"
+            ],
+            "attr": {
+              "Country": "DE",
+              "ProcurementOrg": "P2000"
+            }
+          },
+          "rverma": {
+            "password": "welcome",
+            "roles": [
+              "Legal"
+            ],
+            "attr": {
+              "Country": "IN"
+            }
+          },
+          "admin": {
+            "password": "welcome",
+            "roles": [
+              "Admin"
+            ]
+          },
+          "*": false
+        }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "destinations": true,
+      "html5-repo": true
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/contracts",
+    "app/contracts"
+  ]
+}

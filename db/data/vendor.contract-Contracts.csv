@@ -1,0 +1,16 @@
+ContractID,Title,Amount,Currency,Status,vendor_VendorID,procurementOrg_OrgID,CreatedBy,CreatedAt
+1001,Steel Supply Agreement,250000,INR,Pending,1,1,skumar,2026-07-01T09:30:00Z
+1002,IT Infrastructure Services,450000,INR,Approved,2,1,skumar,2026-07-02T10:00:00Z
+1003,Industrial Equipment Purchase,180000,EUR,Pending,3,2,rsharma,2026-07-03T11:15:00Z
+1004,Manufacturing Components,325000,EUR,Draft,4,2,rsharma,2026-07-04T08:45:00Z
+1005,Automobile Parts Supply,600000,JPY,Pending,5,3,ytanaka,2026-07-05T07:20:00Z
+1006,Annual Steel Contract,150000,INR,Rejected,1,1,skumar,2026-07-06T09:00:00Z
+1007,Software License Renewal,90000,INR,Draft,2,1,skumar,2026-07-07T12:10:00Z
+1008,Factory Automation Project,520000,EUR,Approved,3,2,rsharma,2026-07-08T14:25:00Z
+1009,Industrial Sensors Supply,210000,EUR,Pending,4,2,rsharma,2026-07-09T15:00:00Z
+1010,Vehicle Components Order,730000,JPY,Approved,5,3,ytanaka,2026-07-10T06:45:00Z
+1011,Construction Steel Purchase,275000,INR,Pending,1,1,skumar,2026-07-11T10:15:00Z
+1012,Cloud Consulting Services,390000,INR,Approved,2,1,skumar,2026-07-12T13:00:00Z
+1013,Power Plant Equipment,850000,EUR,Draft,3,2,rsharma,2026-07-13T11:40:00Z
+1014,Industrial Machinery,640000,EUR,Rejected,4,2,rsharma,2026-07-14T09:10:00Z
+1015,Electric Vehicle Components,980000,JPY,Pending,5,3,ytanaka,2026-07-15T08:30:00Z
