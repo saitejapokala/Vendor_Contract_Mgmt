@@ -1,5 +1,58 @@
 {
-  "scopes": [],
-  "attributes": [],
-  "role-templates": []
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.ProcurementManager",
+      "description": "Procurement Manager"
+    },
+    {
+      "name": "$XSAPPNAME.Legal",
+      "description": "Legal User"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Administrator"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "Country",
+      "description": "User Country",
+      "valueType": "string"
+    },
+    {
+      "name": "ProcurementOrg",
+      "description": "Procurement Organization",
+      "valueType": "string"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "ProcurementManagerRole",
+      "description": "Procurement Manager",
+      "scope-references": [
+        "$XSAPPNAME.ProcurementManager"
+      ],
+      "attribute-references": [
+        "Country",
+        "ProcurementOrg"
+      ]
+    },
+    {
+      "name": "LegalRole",
+      "description": "Legal User",
+      "scope-references": [
+        "$XSAPPNAME.Legal"
+      ],
+      "attribute-references": [
+        "Country"
+      ]
+    },
+    {
+      "name": "AdminRole",
+      "description": "Administrator",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    }
+  ]
 }

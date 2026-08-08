@@ -1,5 +1,6 @@
 node_modules/
 target/
+app/contracts/dist
 _out/
 gen/
 

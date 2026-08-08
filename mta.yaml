@@ -54,6 +54,37 @@ modules:
     - npm install
     - npm run build:cf
     supported-platforms: []
+- name: SESMASSUPLOAD-destinations
+  type: com.sap.application.content
+  requires:
+    - name:  Vendor_Contract_Mgmt-auth
+      parameters:
+        service-key:
+          name:  Vendor_Contract_Mgmt-auth-key
+    - name:  Vendor_Contract_Mgmt-html5-repo-host
+      parameters:
+        service-key:
+          name:  Vendor_Contract_Mgmt-html5-repo-host-key
+    - name: srv-api
+    - name:  Vendor_Contract_Mgmt-destination
+      parameters:
+        content-target: true
+  build-parameters:
+    no-source: true
+  parameters:
+    content:
+      instance:
+        existing_destinations_policy: update
+        destinations:
+          - Name:  Vendor_Contract_Mgmt-html5-repository
+            ServiceInstanceName:  Vendor_Contract_Mgmt-html5-repo-host
+            ServiceKeyName:  Vendor_Contract_Mgmt-html5-repo-host-key
+            sap.cloud.service: compersonalcontracts
+          - Name:  Vendor_Contract_Mgmt-auth
+            Authentication: OAuth2UserTokenExchange
+            ServiceInstanceName:  Vendor_Contract_Mgmt-auth
+            ServiceKeyName:  Vendor_Contract_Mgmt-auth-key
+            sap.cloud.service: compersonalcontracts
 resources:
 - name: Vendor_Contract_Mgmt-auth
   type: org.cloudfoundry.managed-service
@@ -86,9 +117,18 @@ resources:
             ProxyType: Internet
             Type: HTTP
             URL: https://ui5.sap.com
+          - Name: srv-api
+            URL: ~{srv-api/srv-url}
+            Type: HTTP
+            ProxyType: Internet
+            Authentication: NoAuthentication
+            HTML5.ForwardAuthToken: true
+            HTML5.Timeout: 120000
           existing_destinations_policy: update
     service: destination
     service-plan: lite
+  requires:
+    - name: srv-api
 - name: Vendor_Contract_Mgmt-html5-repo-host
   type: org.cloudfoundry.managed-service
   parameters:
